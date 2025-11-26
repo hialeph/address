@@ -1,7 +1,7 @@
 // DOM 요소 가져오기
 let searchBtn, addressSearch, detailAddressInput, resetBtn;
-let postcodeEl, roadAddressEl, jibunAddressEl, buildingNameEl;
-let sidoEl, sigunguEl, bnameEl, jibunEl, fullAddressEl;
+let postcodeEl, roadAddressEl, bcode, buildingNameEl;
+let buildingCodeEl, sigunguEl, bnameEl, jibunEl, fullAddressEl;
 let addressLayer, addressWrap, closeLayerBtn;
 
 // 선택한 주소 데이터 저장
@@ -16,9 +16,9 @@ function initDOMElements() {
     
     postcodeEl = document.getElementById('postcode');
     roadAddressEl = document.getElementById('road-address');
-    jibunAddressEl = document.getElementById('jibun-address');
+    bcode = document.getElementById('bcode');
     buildingNameEl = document.getElementById('building-name');
-    sidoEl = document.getElementById('sido');
+    buildingCodeEl = document.getElementById('buildingCode');
     sigunguEl = document.getElementById('sigungu');
     bnameEl = document.getElementById('bname');
     jibunEl = document.getElementById('jibun');
@@ -189,13 +189,13 @@ function displayAddressInfo(data) {
     // 기본 주소 정보
     postcodeEl.textContent = data.zonecode || '-';
     roadAddressEl.textContent = data.roadAddress || '-';
-    jibunAddressEl.textContent = data.jibunAddress || '-';
+    bcode.textContent = data.bcode || '-';
     
     // 건물명
     buildingNameEl.textContent = data.buildingName || '-';
     
     // 시/도
-    sidoEl.textContent = data.sido || '-';
+    buildingCodeEl.textContent = data.buildingCode || '-';
     
     // 시/군/구
     sigunguEl.textContent = data.sigungu || '-';
@@ -239,9 +239,9 @@ function resetForm() {
     
     postcodeEl.textContent = '-';
     roadAddressEl.textContent = '-';
-    jibunAddressEl.textContent = '-';
+    bcode.textContent = '-';
     buildingNameEl.textContent = '-';
-    sidoEl.textContent = '-';
+    buildingCodeEl.textContent = '-';
     sigunguEl.textContent = '-';
     bnameEl.textContent = '-';
     jibunEl.textContent = '-';
