@@ -1,7 +1,7 @@
 // DOM 요소 가져오기
 let searchBtn, addressSearch, detailAddressInput, resetBtn;
-let postcodeEl, roadAddressEl, bcode, buildingNameEl;
-let buildingCodeEl, sigunguEl, bnameEl, jibunEl, fullAddressEl;
+let postcodeEl, roadAddressEl, bcodeEl, buildingNameEl;
+let buildingCodeEl, fullAddressEl;
 let addressLayer, addressWrap, closeLayerBtn;
 
 // 선택한 주소 데이터 저장
@@ -16,12 +16,9 @@ function initDOMElements() {
     
     postcodeEl = document.getElementById('postcode');
     roadAddressEl = document.getElementById('road-address');
-    bcode = document.getElementById('bcode');
+    bcodeEl = document.getElementById('bcode');
     buildingNameEl = document.getElementById('building-name');
     buildingCodeEl = document.getElementById('buildingCode');
-    sigunguEl = document.getElementById('sigungu');
-    bnameEl = document.getElementById('bname');
-    jibunEl = document.getElementById('jibun');
     fullAddressEl = document.getElementById('full-address');
     
     addressLayer = document.getElementById('address-layer');
@@ -189,7 +186,7 @@ function displayAddressInfo(data) {
     // 기본 주소 정보
     postcodeEl.textContent = data.zonecode || '-';
     roadAddressEl.textContent = data.roadAddress || '-';
-    bcode.textContent = data.bcode || '-';
+    bcodeEl.textContent = data.bcode || '-';
     
     // 건물명
     buildingNameEl.textContent = data.buildingName || '-';
@@ -198,13 +195,10 @@ function displayAddressInfo(data) {
     buildingCodeEl.textContent = data.buildingCode || '-';
     
     // 시/군/구
-    sigunguEl.textContent = data.sigungu || '-';
     
     // 법정동/리
-    bnameEl.textContent = data.bname || '-';
     
     // 지번
-    jibunEl.textContent = data.jibun || '-';
     
     // 검색 입력란에 도로명 주소 표시
     addressSearch.value = data.roadAddress || data.jibunAddress || '';
@@ -239,12 +233,9 @@ function resetForm() {
     
     postcodeEl.textContent = '-';
     roadAddressEl.textContent = '-';
-    bcode.textContent = '-';
+    bcodeEl.textContent = '-';
     buildingNameEl.textContent = '-';
     buildingCodeEl.textContent = '-';
-    sigunguEl.textContent = '-';
-    bnameEl.textContent = '-';
-    jibunEl.textContent = '-';
     fullAddressEl.textContent = '-';
     
     addressSearch.focus();
