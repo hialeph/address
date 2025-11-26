@@ -67,15 +67,13 @@ function initEventListeners() {
     
     // 레이어 닫기 버튼
     closeLayerBtn.addEventListener('click', () => {
-        addressLayer.style.display = 'none';
-        addressWrap.innerHTML = '';
+        closeAddressLayer();
     });
 
     // 레이어 배경 클릭 시 닫기
     addressLayer.addEventListener('click', (e) => {
         if (e.target === addressLayer) {
-            addressLayer.style.display = 'none';
-            addressWrap.innerHTML = '';
+            closeAddressLayer();
         }
     });
 }
@@ -89,10 +87,19 @@ function openAddressSearch() {
         // 레이어 표시
         addressLayer.style.display = 'block';
         
+        // body 스크롤 방지 (레이어 열릴 때)
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        
         // 기존 내용 제거
         addressWrap.innerHTML = '';
         
-        new daum.Postcode({
+        // 레이어 컨테이너 찾기
+        const layerContainer = addressWrap.parentElement;
+        
+        // 카카오 주소 검색 API 초기화
+        const postcode = new daum.Postcode({
             oncomplete: function(data) {
                 console.log('주소 선택 완료:', data);
                 
@@ -100,8 +107,7 @@ function openAddressSearch() {
                 selectedAddressData = data;
                 
                 // 레이어 닫기
-                addressLayer.style.display = 'none';
-                addressWrap.innerHTML = '';
+                closeAddressLayer();
                 
                 // 주소 정보 표시
                 displayAddressInfo(data);
@@ -117,8 +123,7 @@ function openAddressSearch() {
                 if (state === 'FORCE_CLOSE') {
                     // 강제로 닫힌 경우
                     console.log('검색 창이 강제로 닫혔습니다.');
-                    addressLayer.style.display = 'none';
-                    addressWrap.innerHTML = '';
+                    closeAddressLayer();
                 } else if (state === 'COMPLETE_CLOSE') {
                     // 정상적으로 주소를 선택한 경우 (oncomplete에서 이미 처리됨)
                     console.log('주소 선택이 완료되었습니다.');
@@ -126,15 +131,55 @@ function openAddressSearch() {
             },
             width: '100%',
             height: '100%'
-        }).embed(addressWrap);
+        });
+        
+        // embed 실행
+        postcode.embed(addressWrap);
+        
+        // embed 후 iframe이 제대로 로드되었는지 확인
+        setTimeout(() => {
+            const iframe = addressWrap.querySelector('iframe');
+            if (iframe) {
+                console.log('카카오 주소 검색 iframe 로드 완료');
+                // iframe이 제대로 표시되도록 확인
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+            } else {
+                console.warn('카카오 주소 검색 iframe을 찾을 수 없습니다.');
+            }
+        }, 300);
+        
+        // 입력창 포커스 시 스크롤 조정
+        setTimeout(() => {
+            const inputElements = addressWrap.querySelectorAll('input');
+            inputElements.forEach(input => {
+                input.addEventListener('focus', function() {
+                    // 입력창이 보이도록 스크롤 조정
+                    setTimeout(() => {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                });
+            });
+        }, 500);
         
         console.log('주소 검색 레이어 열기 완료');
         
     } catch (error) {
         console.error('주소 검색 레이어 열기 오류:', error);
         alert('주소 검색을 열 수 없습니다: ' + error.message);
-        addressLayer.style.display = 'none';
+        closeAddressLayer();
     }
+}
+
+// 레이어 닫기 함수
+function closeAddressLayer() {
+    addressLayer.style.display = 'none';
+    addressWrap.innerHTML = '';
+    
+    // body 스크롤 복원
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.width = '';
 }
 
 // 주소 정보 표시

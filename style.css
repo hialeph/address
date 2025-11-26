@@ -199,6 +199,108 @@ h2 {
     background: #5a6268;
 }
 
+/* 주소 검색 레이어 스타일 */
+.address-layer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh; /* 동적 viewport 높이 (모바일 키보드 대응) */
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 20px;
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    box-sizing: border-box;
+}
+
+.address-layer-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: calc(100vh - 40px);
+    height: calc(100dvh - 40px);
+    max-height: 600px;
+    min-height: 400px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.close-layer-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10000;
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s;
+}
+
+.close-layer-btn:hover {
+    background: #d32f2f;
+}
+
+.close-layer-btn:active {
+    background: #b71c1c;
+}
+
+.address-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 카카오 주소 검색 API iframe 스타일 */
+.address-wrap iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+}
+
+/* 모바일 웹뷰 최적화 */
+@media (max-width: 768px) {
+    .address-layer {
+        padding: 10px;
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    
+    .address-layer-container {
+        height: calc(100vh - 20px);
+        height: calc(100dvh - 20px);
+        max-height: none;
+        border-radius: 10px 10px 0 0;
+    }
+    
+    .close-layer-btn {
+        top: 8px;
+        right: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
 /* 반응형 디자인 */
 @media (max-width: 768px) {
     .container {

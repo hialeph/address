@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>카카오 주소 검색</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -33,12 +33,10 @@
         </div>
 
         <!-- 주소 검색 레이어 -->
-        <div id="address-layer" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background: rgba(0,0,0,0.5);">
-            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 500px; height: 600px; background: white; border-radius: 10px; overflow: hidden;">
-                <div style="position: relative; width: 100%; height: 100%;">
-                    <button type="button" id="close-layer" style="position: absolute; top: 10px; right: 10px; z-index: 10000; background: #f44336; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">닫기</button>
-                    <div id="address-wrap" style="width: 100%; height: 100%;"></div>
-                </div>
+        <div id="address-layer" class="address-layer">
+            <div class="address-layer-container">
+                <button type="button" id="close-layer" class="close-layer-btn">닫기</button>
+                <div id="address-wrap" class="address-wrap"></div>
             </div>
         </div>
 
